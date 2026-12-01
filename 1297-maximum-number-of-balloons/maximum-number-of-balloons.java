@@ -1,14 +1,23 @@
 class Solution {
     public int maxNumberOfBalloons(String text) {
-        int[] counts = new int[26];
-        for (char c : text.toCharArray()) {
-            counts[c - 'a']++;
+        String s = "balloon";
+        HashMap<Character,Integer> map = new HashMap<>();
+        for(int i = 0 ; i < text.length();i++){
+            char ch = text.charAt(i);
+            map.put(ch , map.getOrDefault(ch,0)+1);
         }
-        int b = counts['b' - 'a'];
-        int a = counts['a' - 'a'];
-        int n = counts['n' - 'a'];
-        int l = counts['l' - 'a'] / 2;
-        int o = counts['o' - 'a'] / 2;
-        return Math.min(b, Math.min(a, Math.min(l, Math.min(o, n))));
+        HashMap<Character,Integer> required  = new HashMap<>();
+        for(int i = 0 ; i < s.length();i++){
+            char ch = s.charAt(i);
+            required.put(ch , required.getOrDefault(ch,0)+1);
+        }
+        int result = Integer.MAX_VALUE;
+        for(char ch : required.keySet()){
+            int available = map.getOrDefault(ch,0);
+            int need = required.get(ch);
+            int possible = available/need;
+            result = Math.min(possible,result);
+        }
+        return result;
     }
 }
